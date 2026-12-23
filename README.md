@@ -1,50 +1,132 @@
-# Supertext.py console module for linux terminal in python3
+# Supertext.py: a console module for the Linux desktop in Python 3
 
-supertext.pyは、昔の40x25ディスプレイのパソコンのキャラクタゲームを移植するためのコンソール用モジュールです。スクリーンに8＊8ドットのオリジナルキャラクタを表示できます。
+[日本語](README.md)
 
-cursesでは、当時のグラフィックキャラクタを再現できないため、キャラクタエディタと共に作りました。
+`supertext.py` is a console module for porting character-based games from old personal computers with 40x25 displays. It can show your own 8x8-dot characters on the screen.
 
-supertextは、カレントディレクトリからchars.txtというキャラクタパターンデータを読み込みます。chars.txtのある場所は、プログラム内の、path_to_charsという変数を変えることによって変更することができます。最初は、/home/gar/lib/chars.txtになっていますが、使用者個人の環境に合せ、任意のパスに変更してください。
-$ ./supertext.pyで、画面上に使えるキャラクタコードテーブルを表示します。キャラクタは0x00~0xffまでの256種類あり、charactereditor.pyで編集できます。
+curses cannot reproduce the graphic characters of those machines, so I made this module together with a character editor.
 
-メソッド：
+## Requirements
+
+- Python 3
+- pygame and numpy
+- scipy (only for `charactereditor.py`)
 
 ```
-setscreen(title) Supertextと画面を初期化します。このとき、
-                キャラクタパターンをファイルから読み込みます。
-
-refresh()       画面をリフレッシュします。
-                リフレッシュするまで画面に変更を行っても表示されません。
-quitsupertext() supertextから抜けます
-
-locate(x,y)     カーソル位置を(x,y)にセットする
-color((r,g,b))  文字の色をセットする
-bgcolor((r,g,b)) 背景色をセットする
-
-putstr(str)     文字列strを出力する。
-putchar(char)   キャラクタcharを出力する。
-scrollup(x,y,w,h) スクリーン(x,y)の幅w,高さhのウィンドウをスクロールアップする
-scrolldown(x,y,w,h) スクリーン(x,y)の幅w高さhのウィンドウをスクロールダウンする
-
-getkey(k)       キー入力を取得する。普通のgetkeyと違うところは、
-                これはある特定のキーが押されているかどうかを返す関数であること
-                です。返り値は1か0で、キーkが押下されていれば1を返す。
-                例えば、while(getkey('q')):で、'q'が押されるまでループします。
-
-getkeys()       キーボードの状態を取得する。返り値は、{ 'k':1,'e':0,'y':0 }
-                のような辞書で、上の例は、キーボードの'k'が押下されている状態を
-                示す。'e','y'のキーと他のキーは押下されていない。
-
-clearscreen()   スクリーンと仮想VRAMを消去する
-
-peek(x,y)       仮想VRAMの位置(x,y)におけるキャラクタコードを返す
-poke(x,y,c)     仮想VRAMの位置(x,y)にコードcを書き込み、画面上の位置(x,y)に
-                文字cを出力する。
-
-sleep(t)        tの間スリープする。tは0~3位の適当な値。(float)
-                sleepは、スリープしている間もキー入力を受け付け、
-                キーイベントの取零しやキーリピートによる不具合の発生を抑えます。
+$ pip install pygame numpy scipy
 ```
 
-仮想VRAMは画面をクリアするとchr(0)で埋め尽くされ、文字を出力すると(x,y)の位置の仮想VRAMの値がその文字になります。但し、' '(Space)を出力すると、その位置の仮想VRAMの値がchr(0)になります。あと、特殊なコードは改行で、'\n'を出力すると、改行し、
-カーソル位置だけが変わります。
+Supertext opens its own 640x400 window through pygame, so it needs a graphical desktop.
+
+## Getting started
+
+```
+$ ./supertext.py
+```
+
+This shows a table of all available characters. Press `q` to quit. There are 256 characters, from 0x00 to 0xFF, and you can edit them with `charactereditor.py`.
+
+To use Supertext in your own program, put `supertext.py` and `chars.txt` in the same directory as the program, and run it from there:
+
+```python
+import supertext as st
+
+st.setscreen("My Game")
+st.color((0, 255, 0))
+st.locate(10, 12)
+st.putstr("HELLO, SUPERTEXT!")
+st.refresh()
+
+while not st.getkey('q'):
+    st.sleep(0.02)
+st.quitsupertext()
+```
+
+### Character pattern file
+
+Supertext reads its character patterns from `chars.txt` in the current directory. To use a file somewhere else, change the variable `path_to_chars` in `supertext.py`, or set it before calling `setscreen()`:
+
+```python
+st.path_to_chars = "/path/to/chars.txt"
+```
+
+## Functions
+
+Coordinates start at (0,0) in the top left corner. `x` ranges from 0 to 39 and `y` from 0 to 24. Colors are `(r,g,b)` tuples with values from 0 to 255.
+
+### Screen
+
+| Function | Description |
+|---|---|
+| `setscreen(title)` | Initializes Supertext and opens the window with the given title. Also loads the character patterns from the file. |
+| `refresh()` | Updates the display. Changes to the screen are not visible until you call this. |
+| `clearscreen()` | Clears the screen and the virtual VRAM. |
+| `quitsupertext()` | Shuts down Supertext. |
+
+### Output
+
+| Function | Description |
+|---|---|
+| `locate(x,y)` | Moves the cursor to (x,y). |
+| `color((r,g,b))` | Sets the character color. |
+| `bgcolor((r,g,b))` | Sets the background color. |
+| `putstr(str)` | Prints the string `str` at the cursor. |
+| `putchar(char)` | Prints the character `char` at the cursor. |
+| `scrollup(x,y,w,h)` | Scrolls up the area of width `w` and height `h` whose top left corner is (x,y). |
+| `scrolldown(x,y,w,h)` | Scrolls down the area of width `w` and height `h` whose top left corner is (x,y). |
+
+The two scroll functions also move the cursor and refresh the display.
+
+### Virtual VRAM
+
+| Function | Description |
+|---|---|
+| `peek(x,y)` | Returns the character at (x,y) in the virtual VRAM. The result is a one-character string; use `ord()` to get its code. |
+| `poke(x,y,c)` | Writes the character `c` to (x,y) in the virtual VRAM and draws it at the same place on the screen. The cursor does not move. |
+
+### Keyboard and timing
+
+| Function | Description |
+|---|---|
+| `getkey(k)` | Returns 1 if the key `k` is being held down, and 0 if not. |
+| `getkeys()` | Returns the keyboard state as a dictionary. For example, `{'k':1,'e':0,'y':0}` means that `k` is held down and `e` and `y` are not. |
+| `sleep(t)` | Pauses the program while still processing key input, which prevents missed key events and key repeat problems. `t` is a float, usually between 0 and 3. |
+
+`getkey()` differs from an ordinary getkey function: it tells you whether one particular key is down, and it does not wait for input. For example, `while not getkey('q'): ...` loops until `q` is pressed.
+
+Key names are those of pygame. Besides single characters, `'space'`, `'escape'` and `'return'` are available from the start. Other keys, such as `'left'`, are added to the dictionary when they are first pressed, so read them with `getkeys().get('left', 0)`.
+
+The argument of `sleep()` is a relative value, not exact seconds. Adjust it to suit your game.
+
+## How the virtual VRAM works
+
+- Clearing the screen fills the virtual VRAM with `chr(0)`.
+- Printing a character stores it at the cursor position.
+- Printing a space (`' '`) stores `chr(0)`, so you can test for an empty cell with `peek(x,y) == chr(0)`.
+- `'\n'` is a special code. It only moves the cursor to the start of the next line and stores nothing.
+
+## Character editor
+
+`charactereditor.py` edits the character pattern file. Each character is 8x8 dots.
+
+```
+$ ./charactereditor.py [chars.txt]
+```
+
+If you omit the file name, it edits `chars.txt` in the current directory. Click a dot in the window to turn it on or off.
+
+| Key | Action |
+|---|---|
+| `l` | Load a character from the buffer into the window |
+| `s` | Store the pattern in the window into the buffer |
+| `w` | Write the buffer to the file |
+| `c` | Clear the window |
+| `q` | Quit |
+
+After you press `l` or `s`, type the character, or its code as two hexadecimal digits without `0x`, in the terminal.
+
+`s` changes only the buffer. Press `w` before you quit to save your work to the file.
+
+## Screen editor
+
+`screeneditor.py` is a layout editor for 40x25 screens, controlled with the mouse and keyboard. It exports screens as Python modules that you can display with Supertext. See [README_screeneditor.md](README_screeneditor.md) (in Japanese) for details.
