@@ -10,10 +10,9 @@ curses cannot reproduce the graphic characters of those machines, so I made this
 
 - Python 3
 - pygame and numpy
-- scipy (only for `charactereditor.py`)
 
 ```
-$ pip install pygame numpy scipy
+$ pip install pygame numpy
 ```
 
 Supertext opens its own 640x400 window through pygame, so it needs a graphical desktop.
@@ -113,19 +112,35 @@ The argument of `sleep()` is a relative value, not exact seconds. Adjust it to s
 $ ./charactereditor.py [chars.txt]
 ```
 
-If you omit the file name, it edits `chars.txt` in the current directory. Click a dot in the window to turn it on or off.
+If you omit the file name, it edits `chars.txt` in the current directory. If the file does not exist, you start with blank characters.
+
+Choose a character in the table on the right, then draw in the grid on the left. Changes go straight into that character. An orange mark in the table shows a character with unsaved changes.
+
+| Mouse | Action |
+|---|---|
+| Left drag | Draw dots. Starting on a lit dot erases instead |
+| Right drag | Erase dots |
+| Click in the table | Choose a character |
+| Wheel | Previous or next character |
 
 | Key | Action |
 |---|---|
-| `l` | Load a character from the buffer into the window |
-| `s` | Store the pattern in the window into the buffer |
-| `w` | Write the buffer to the file |
-| `c` | Clear the window |
-| `q` | Quit |
+| Arrow keys, Space | Move the dot cursor, toggle the dot |
+| Shift+arrow keys | Shift the pattern by one dot, wrapping around |
+| PageUp, PageDown | Previous or next character |
+| `h`, `v` | Flip horizontally, vertically |
+| `r` | Rotate 90 degrees clockwise |
+| `i` | Invert |
+| `c` | Clear |
+| `u` | Return the character to its last saved pattern |
+| Ctrl+C, Ctrl+X, Ctrl+V | Copy, cut, paste the pattern |
+| Ctrl+Z, Ctrl+Y | Undo, redo |
+| `l` | Choose a character by typing it |
+| `s` | Copy the pattern to another character and move there |
+| `w`, Ctrl+S | Write to the file |
+| `q` | Quit. It asks first if there are unsaved changes |
 
-After you press `l` or `s`, type the character, or its code as two hexadecimal digits without `0x`, in the terminal.
-
-`s` changes only the buffer. Press `w` before you quit to save your work to the file.
+After you press `l` or `s`, type the character, or its code as two hexadecimal digits, in the window and press Enter.
 
 ## Screen editor
 
