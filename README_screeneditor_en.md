@@ -162,15 +162,6 @@ Layouts are UTF-8 JSON files.
 - You can type characters 0x20 to 0x7E directly from the keyboard. Choose the others from the character table.
 - Python export treats both empty cells (0x00) and spaces (0x20) as spaces.
 
-## Sample
-
-`screen.json` is a sample layout of a game screen, and `screen.py` is the module exported from it.
-
-```
-$ ./screeneditor.py screen.json    # edit
-$ python3 screen.py                # display
-```
-
 ## Related files
 
 - [README.md](README.md): description of Supertext itself

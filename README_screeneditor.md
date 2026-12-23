@@ -147,15 +147,6 @@ UTF-8のJSONです。
 - キーボードから直接入力できるのは0x20~0x7Eの文字です。ほかのキャラクタはキャラクタ表から選びます。
 - 空のセル(0x00)と空白(0x20)は、Python出力ではどちらも空白として扱います。
 
-## サンプル
-
-`screen.json`はゲーム画面のレイアウト例、`screen.py`はそこから出力したモジュールです。
-
-```
-$ ./screeneditor.py screen.json    # 編集
-$ python3 screen.py                # 表示
-```
-
 ## 関連ファイル
 
 - [README.md](README.md): supertext本体の説明
