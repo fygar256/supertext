@@ -1,0 +1,45 @@
+Supertext Screen Editor 'screeneditor.py'
+
+Supertextの40x25文字の画面レイアウトを、マウスとキーボードで編集します。
+
+起動：
+$ ./screeneditor.py [レイアウト.json] [chars.txt]
+省略するとscreen.jsonとchars.txtを使います。
+
+道具：
+F1  文字入力    クリックした位置からキーボードで文字を入力
+F2  ペン        選んだキャラクタをドラッグで配置
+F3  消しゴム    セルを空にする
+F4  色だけ塗る  文字を残して色を変更
+F5  範囲選択    ドラッグで範囲を囲む
+F6  直線        F7  枠        F8  罫線枠(0x82~0x88の罫線を使用)
+F9  四角塗り    F10 塗りつぶし(同じ文字と色が続く範囲)
+F1以外の道具では、キーを押すとその文字が描画用キャラクタになります。
+
+マウス：
+画面を右クリック      その位置の文字と色を拾う
+キャラクタ表をクリック  描画用キャラクタを選ぶ
+色を左クリック/右クリック  文字色/背景色を選ぶ
+「文字色RGB」「背景色RGB」で任意の色を16進数で指定できます。
+
+キー：
+Ctrl+Z/Ctrl+Y  元に戻す/やり直し
+Ctrl+C/X/V     コピー/切り取り/貼り付け(赤いカーソル位置へ)
+Ctrl+A         全体を選択      Del     選択範囲を消す
+Ctrl+N/O       新規/開く       Ctrl+S  保存(Ctrl+Shift+Sで別名保存)
+Ctrl+E         Python出力      Ctrl+G  グリッド表示の切替
+Esc            描画・選択の取消  Ctrl+Q  終了
+
+プログラムでの使い方：
+Ctrl+Eで、title.jsonからtitle.pyを出力します。
+
+import supertext as st
+import title
+st.setscreen("My Game")
+title.draw()
+
+title.pyは単独で実行すると画面を表示します。qかEscで終了します。
+draw()は画面を消去してから描画し、色を白/黒、カーソルを(0,0)に戻します。
+
+0x0Aはsupertextの改行コードのため配置できません。
+画面の日本語表示にはIPAゴシックなどの日本語フォントを使用します。

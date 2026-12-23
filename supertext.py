@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/env python3
 import pygame
 import sys
 import os
@@ -16,7 +16,7 @@ color_=(255,255,255)
 bgcolor_=(0,0,0)
 vvram=[[chr(0) for _ in range(25)] for __ in range(40)]
 keys={ 'space':0,'escape':0,'return':0 }
-path_to_chars='/home/gar/lib/chars.txt'
+path_to_chars='chars.txt'
 
 screen=[]
 spacechar=[ 0 for _ in range(8*8) ]
