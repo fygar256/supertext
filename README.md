@@ -106,7 +106,7 @@ The argument of `sleep()` is a relative value, not exact seconds. Adjust it to s
 
 ## Character editor
 
-`charactereditor.py` edits the character pattern file. Each character is 8x8 dots.
+`charactereditor.py` edits the character pattern file. Each character is 8x8 dots. See [README_charactereditor_en.md](README_charactereditor_en.md) for details.
 
 ```
 $ ./charactereditor.py [chars.txt]

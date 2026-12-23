@@ -51,7 +51,7 @@ sleep(t)        tの間スリープする。tは0~3位の適当な値。(float)
 
 ## キャラクタエディタ
 
-`charactereditor.py`は、キャラクタパターンファイルchars.txtを編集するエディタです。一つのキャラクタは8x8ドットです。
+`charactereditor.py`は、キャラクタパターンファイルchars.txtを編集するエディタです。一つのキャラクタは8x8ドットです。詳しくは[README_charactereditor.md](README_charactereditor.md)をご覧ください。
 
 ```
 $ ./charactereditor.py [chars.txt]
